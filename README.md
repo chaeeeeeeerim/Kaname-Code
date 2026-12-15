@@ -136,6 +136,18 @@ Abra `web/index.html` no navegador ou sirva a pasta:
 npx serve web   # ou qualquer servidor estático
 ```
 
+A versão web (a mesma interface que vai dentro do APK) tem paridade com o
+app: terminal preto/rosa com marshmallow 2D, **chats separados** salvos no
+aparelho (cada um com histórico, repo+branch e `context.md` próprios),
+galeria com todos os modelos do OpenRouter e fallback editável, **GitHub**
+(login por código quando o navegador permite, ou token pessoal; escolher
+repo por chat; ferramentas `github_*` para o modelo ler, escrever e
+commitar), plugins `@`, skills `&` e connectors MCP `#` (instalar de
+repositório, reinstalar, fixar, autocomplete), anexos de arquivo/imagem/
+vídeo analisados por modelo de visão e comandos `/ajuda`, `/modelos`,
+`/arquivos`, `/branches`, `/commits`, `/contexto` etc. Chave do OpenRouter
+e token do GitHub ficam só no armazenamento local do aparelho.
+
 ## Estrutura
 
 ```
