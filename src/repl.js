@@ -255,8 +255,10 @@ async function handleCommand(state, line, rl) {
       case 'sair': case 'exit': case 'quit': return false;
       case 'token': {
         const { promptHidden } = require('./input');
-        const key = await promptHidden('Cole a chave do OpenRouter (oculta): ');
-        if (key) { cfg.openrouterApiKey = key.trim(); saveConfig(cfg); console.log('✅ Chave salva (oculta na config 600): ' + cfgMod.maskSecret(key.trim())); }
+        const raw = await promptHidden('Cole a chave do OpenRouter (oculta): ');
+        const key = cfgMod.sanitizeApiKey(raw);
+        if (key && key.startsWith('sk-or-')) { cfg.openrouterApiKey = key; saveConfig(cfg); console.log('✅ Chave salva (oculta na config 600): ' + cfgMod.maskSecret(key)); }
+        else if (key) console.log('⚠ Isso não parece uma chave do OpenRouter (começa com sk-or-). Nada foi salvo.');
         return true;
       }
       case 'modelos': {
