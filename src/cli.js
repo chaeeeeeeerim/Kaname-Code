@@ -28,21 +28,31 @@ OPENROUTER_API_KEY, se definida, tem prioridade sobre a chave salva.
 Nenhum modelo entra sozinho no fallback: só os que você escolher.
 `.trim();
 
+function saveToken(cfg, raw) {
+  const key = cfgMod.sanitizeApiKey(raw);
+  if (!key) { console.log('Nada salvo.'); return false; }
+  if (!key.startsWith('sk-or-')) {
+    console.error('⚠ Isso não parece uma chave do OpenRouter (ela começa com sk-or-). Nada foi salvo.');
+    console.error('  Pegue a chave em https://openrouter.ai/settings/keys e cole de novo com `kaname token`.');
+    process.exitCode = 1;
+    return false;
+  }
+  cfg.openrouterApiKey = key;
+  saveConfig(cfg);
+  console.log('✅ Chave salva: ' + maskSecret(key) + ' (arquivo 600, nunca impressa inteira)');
+  return true;
+}
+
 async function tokenCommand(cfg, args) {
   const sub = (args[0] || '').toLowerCase();
   if (!sub) {
     const key = await promptHidden('Cole a chave do OpenRouter (não aparece na tela): ');
-    if (!key || !key.trim()) { console.log('Nada salvo.'); return; }
-    cfg.openrouterApiKey = key.trim();
-    saveConfig(cfg);
-    console.log('✅ Chave salva: ' + maskSecret(key.trim()) + ' (arquivo 600, nunca impressa inteira)');
+    saveToken(cfg, key);
     return;
   }
   if (sub === 'set') {
     if (!args[1]) { console.error('Uso: kaname token set <chave>'); process.exitCode = 1; return; }
-    cfg.openrouterApiKey = args[1].trim();
-    saveConfig(cfg);
-    console.log('✅ Chave salva: ' + maskSecret(args[1].trim()));
+    saveToken(cfg, args.slice(1).join(' '));
     return;
   }
   if (sub === 'show') {
