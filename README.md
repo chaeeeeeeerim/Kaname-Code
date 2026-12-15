@@ -128,9 +128,20 @@ compila um **APK debug instalável** (WebView com a interface de `web/`):
 
 É APK de debug: ótimo para uso próprio, não é build de loja.
 
-## Versão web sem instalar
+## Versão web
 
-Abra `web/index.html` no navegador ou sirva a pasta:
+Quem já instalou o comando abre a interface web direto do Termux/terminal:
+
+```bash
+kaname web
+```
+
+Isso serve a pasta `web/` só neste aparelho (`127.0.0.1`) e mostra o
+endereço para abrir no navegador — sem caçar o `index.html` nos arquivos.
+Para parar, aperte Ctrl+C no terminal. Se a porta padrão (8765) estiver
+ocupada, escolha outra: `kaname web 8766`.
+
+Sem o comando instalado, abra `web/index.html` no navegador ou sirva a pasta:
 
 ```bash
 npx serve web   # ou qualquer servidor estático
