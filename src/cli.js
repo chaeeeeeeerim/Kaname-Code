@@ -17,6 +17,7 @@ Uso:
   kaname token remove         remover chave salva
   kaname doctor               testar chave, modelo e conexão (sem mostrar segredos)
   kaname update               baixar a versão mais nova do GitHub e reinstalar
+  kaname web [porta]          abrir a interface web local (padrão: 8765)
   kaname config               mostrar configuração (sem segredos)
   kaname config set modelo <id>
   kaname config set fallback <id1,id2,...>   (vazio limpa)
@@ -210,6 +211,80 @@ async function updateCommand(args) {
   console.log('Pronto! Rode `kaname doctor` para conferir e `kaname` para abrir 🩷');
 }
 
+// Serve a interface web/ só neste aparelho, para abrir no navegador do
+// celular sem caçar o index.html nos arquivos. Nada sai da rede local:
+// o servidor escuta apenas em 127.0.0.1.
+function webCommand(args) {
+  const fs = require('fs');
+  const http = require('http');
+  const os = require('os');
+  const path = require('path');
+  const port = args[0] ? Number(args[0]) : 8765;
+  if (!Number.isInteger(port) || port < 1024 || port > 65535) {
+    console.error('Uso: kaname web [porta entre 1024 e 65535]');
+    process.exitCode = 1;
+    return;
+  }
+  const candidates = [
+    path.join(__dirname, '..', 'web'),
+    path.join(os.homedir(), 'Kaname-Code-main', 'web'),
+    path.join(os.homedir(), 'Kaname-Code', 'web'),
+    path.join(process.cwd(), 'web'),
+  ];
+  const root = candidates.find((dir) => fs.existsSync(path.join(dir, 'index.html')));
+  if (!root) {
+    console.error('Não achei a pasta web/ do Kaname Code. Rode `kaname update` e tente de novo.');
+    process.exitCode = 1;
+    return;
+  }
+  const types = {
+    '.html': 'text/html; charset=utf-8',
+    '.css': 'text/css; charset=utf-8',
+    '.js': 'text/javascript; charset=utf-8',
+    '.json': 'application/json; charset=utf-8',
+    '.svg': 'image/svg+xml',
+    '.png': 'image/png',
+    '.ico': 'image/x-icon',
+  };
+  const server = http.createServer((req, res) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Método não permitido');
+      return;
+    }
+    let pathname;
+    try { pathname = decodeURIComponent(new URL(req.url, 'http://127.0.0.1').pathname); }
+    catch (e) { res.writeHead(400); res.end(); return; }
+    if (pathname === '/') pathname = '/index.html';
+    const target = path.resolve(root, '.' + pathname);
+    if (!target.startsWith(path.resolve(root) + path.sep) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Não encontrado');
+      return;
+    }
+    res.writeHead(200, {
+      'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream',
+      'Cache-Control': 'no-store',
+    });
+    if (req.method === 'HEAD') { res.end(); return; }
+    fs.createReadStream(target).pipe(res);
+  });
+  server.on('error', (e) => {
+    if (e.code === 'EADDRINUSE') {
+      console.error('A porta ' + port + ' já está em uso. Tente outra: kaname web ' + (port + 1));
+    } else {
+      console.error('Erro ao abrir a interface web: ' + e.message);
+    }
+    process.exitCode = 1;
+  });
+  server.listen(port, '127.0.0.1', () => {
+    console.log('🩷 Kaname Code web rodando neste aparelho:');
+    console.log('   http://127.0.0.1:' + port);
+    console.log('Abre esse endereço no navegador. Para parar, volta aqui e aperta Ctrl+C.');
+  });
+  return server;
+}
+
 async function main(argv) {
   const args = argv.slice(2);
   const cfg = loadConfig();
@@ -220,6 +295,7 @@ async function main(argv) {
   if (first === 'token') return tokenCommand(cfg, args.slice(1));
   if (first === 'doctor' || first === 'testar' || first === 'diagnostico') return doctorCommand(cfg);
   if (first === 'update' || first === 'atualizar') return updateCommand(args.slice(1));
+  if (first === 'web' || first === 'interface') return webCommand(args.slice(1));
   if (first === 'config') return configCommand(cfg, args.slice(1));
   const { startRepl } = require('./repl');
   if (args.length) return startRepl(cfg, args.join(' '));
