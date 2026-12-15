@@ -67,10 +67,19 @@ function saveConfig(cfg) {
   fs.renameSync(tmp, configPath());
   try { fs.chmodSync(configPath(), 0o600); } catch (_) {}
 }
+function sanitizeApiKey(raw) {
+  if (!raw) return '';
+  // Remove sequências de colagem do terminal (bracketed paste), ANSI, aspas e espaços.
+  let s = String(raw).replace(/\u001b\[[0-9;~]*[A-Za-z~]/g, '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
+  s = s.replace(/^['"]|['"]$/g, '').trim();
+  const m = s.match(/sk-or-[A-Za-z0-9_-]+/);
+  if (m) return m[0];
+  return s.replace(/\s+/g, '');
+}
 function getApiKey(cfg) {
   const env = process.env.OPENROUTER_API_KEY;
-  if (env && env.trim()) return env.trim();
-  return (cfg && cfg.openrouterApiKey) || '';
+  if (env && env.trim()) return sanitizeApiKey(env);
+  return sanitizeApiKey(cfg && cfg.openrouterApiKey);
 }
 function apiKeySource(cfg) {
   if (process.env.OPENROUTER_API_KEY && process.env.OPENROUTER_API_KEY.trim()) return 'variável de ambiente OPENROUTER_API_KEY';
@@ -104,6 +113,6 @@ function publicConfig(cfg) {
 module.exports = {
   VERSION, DEFAULT_MODEL, DEFAULT_VISION_MODEL, DEFAULT_IMAGE_MODEL,
   configDir, configPath, systemPath, extensionsDir, sessionsDir, cachePath,
-  ensureDir, ensureBase, loadConfig, saveConfig, getApiKey, apiKeySource,
+  ensureDir, ensureBase, loadConfig, saveConfig, getApiKey, sanitizeApiKey, apiKeySource,
   maskSecret, publicConfig,
 };
