@@ -3,127 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
 <title>Kaname Code</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <header class="topo">
+  <button id="btnChats" class="pilula pilula-icone" type="button" aria-label="Conversas" title="Conversas">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+  </button>
   <div class="marca">
-    <!-- Mascote: marshmallow rosa 2D minimalista, rostinho derretido -->
-    <svg class="mascote" viewBox="0 0 64 64" role="img" aria-label="Marshmallow rosa da Kaname Code" focusable="false">
-      <path d="M14 22c0-7 8-12 18-12s18 5 18 12c0 4 2 6 2 10 0 5-3 6-3 10 0 5-4 8-9 8-4 0-5-3-8-3s-4 3-8 3c-5 0-9-3-9-8 0-4-3-5-3-10 0-4 2-6 2-10z" fill="#ffb7d5" stroke="#ff7fb8" stroke-width="2.5"/>
-      <path d="M14 24c6 4 12-2 18 1s12 3 18-1c-1 6-5 7-9 6-5-1-6-4-9-4s-4 3-9 4c-4 1-8 0-9-6z" fill="#ffd6e8" opacity=".85"/>
-      <circle cx="24" cy="34" r="2.6" fill="#3a1225"/>
-      <circle cx="40" cy="34" r="2.6" fill="#3a1225"/>
-      <path d="M28 41c2 2.4 6 2.4 8 0" fill="none" stroke="#3a1225" stroke-width="2.4" stroke-linecap="round"/>
-      <ellipse cx="19" cy="40" rx="3.4" ry="2" fill="#ff8fc0" opacity=".8"/>
-      <ellipse cx="45" cy="40" rx="3.4" ry="2" fill="#ff8fc0" opacity=".8"/>
+    <svg class="mascote" viewBox="0 0 64 64" width="38" height="38" role="img" aria-label="Kaname, marshmallow rosa derretido">
+      <path d="M14 18c0-6 8-10 18-10s18 4 18 10c0 3-1 4-1 7 0 4 2 5 2 9 0 3-2 4-4 3-2-1-2-4-4-4s-2 5-5 5-3-4-6-4-3 6-6 6-4-5-6-5-3 3-5 2-3-3-2-7c1-3 1-5 1-7z" fill="#ffb7d5"/>
+      <path d="M14 18c0-6 8-10 18-10s18 4 18 10c0 1 0 2-.2 3H14.2C14 20 14 19 14 18z" fill="#ff7fb8" opacity=".55"/>
+      <ellipse cx="24" cy="27" rx="2.6" ry="3.6" fill="#3a1224"/><ellipse cx="40" cy="27" rx="2.6" ry="3.6" fill="#3a1224"/>
+      <circle cx="25" cy="25.6" r=".9" fill="#fff"/><circle cx="41" cy="25.6" r=".9" fill="#fff"/>
+      <path d="M29 33c1 1.4 5 1.4 6 0" fill="none" stroke="#3a1224" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="18.5" cy="32" rx="3.4" ry="2" fill="#ff7fb8" opacity=".8"/><ellipse cx="45.5" cy="32" rx="3.4" ry="2" fill="#ff7fb8" opacity=".8"/>
+      <path d="M20 46c3 2 6-1 9 1s6-2 9 0 5 0 6-2" fill="none" stroke="#ff7fb8" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
     </svg>
-    <div>
+    <div class="marca-texto">
       <h1>Kaname Code</h1>
-      <p>assistente de programação no terminal</p>
+      <p class="subtitulo">assistente de programação</p>
     </div>
   </div>
-  <button id="btnConfig" class="btn-icone" type="button" aria-label="Abrir configurações" aria-haspopup="dialog">⚙</button>
+  <nav class="topo-acoes" aria-label="Ações principais">
+    <button id="btnNovoChat" class="pilula" type="button" aria-label="Novo chat" title="Novo chat">＋<span class="pilula-rotulo"> novo chat</span></button>
+    <button id="btnExtensoes" class="pilula pilula-icone" type="button" aria-label="Extensões: plugins, skills e connectors" title="Extensões">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 4a2 2 0 1 1 4 0v2h5v5h-2a2 2 0 1 0 0 4h2v5h-5v-2a2 2 0 1 0-4 0v2H4v-5h2a2 2 0 1 0 0-4H4V6h5z"/></svg>
+    </button>
+    <button id="btnModelos" class="pilula pilula-icone" type="button" aria-label="Modelos OpenRouter" title="Modelos">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>
+    </button>
+    <button id="btnGithub" class="pilula pilula-icone" type="button" aria-label="GitHub" title="GitHub">
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    </button>
+    <button id="btnConfig" class="pilula pilula-icone" type="button" aria-label="Configurações" title="Configurações">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>
+    </button>
+  </nav>
 </header>
 
-<main id="mensagens" class="mensagens" aria-live="polite" aria-label="Conversa"></main>
+<div id="drawerOverlay" class="drawer-overlay" hidden></div>
+<aside id="drawerChats" class="drawer" aria-label="Conversas" aria-hidden="true">
+  <div class="drawer-topo">
+    <h2>Conversas</h2>
+    <button id="btnFecharChats" class="btn-fechar" type="button" aria-label="Fechar conversas">✕</button>
+  </div>
+  <button id="btnNovoChat2" class="btn btn-rosa btn-bloco" type="button">＋ Novo chat</button>
+  <ul id="listaChats" class="lista-chats"></ul>
+  <p class="drawer-rodape">Cada chat guarda seu modelo, repo e <code>context.md</code> neste aparelho.</p>
+</aside>
 
+<main id="mensagens" aria-live="polite" aria-label="Mensagens da conversa">
+  <section id="boasVindas" class="boas-vindas" aria-label="Boas-vindas">
+    <svg class="mascote mascote-grande" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Kaname, marshmallow rosa derretido">
+      <path d="M14 18c0-6 8-10 18-10s18 4 18 10c0 3-1 4-1 7 0 4 2 5 2 9 0 3-2 4-4 3-2-1-2-4-4-4s-2 5-5 5-3-4-6-4-3 6-6 6-4-5-6-5-3 3-5 2-3-3-2-7c1-3 1-5 1-7z" fill="#ffb7d5"/>
+      <path d="M14 18c0-6 8-10 18-10s18 4 18 10c0 1 0 2-.2 3H14.2C14 20 14 19 14 18z" fill="#ff7fb8" opacity=".55"/>
+      <ellipse cx="24" cy="27" rx="2.6" ry="3.6" fill="#3a1224"/><ellipse cx="40" cy="27" rx="2.6" ry="3.6" fill="#3a1224"/>
+      <circle cx="25" cy="25.6" r=".9" fill="#fff"/><circle cx="41" cy="25.6" r=".9" fill="#fff"/>
+      <path d="M29 33c1 1.4 5 1.4 6 0" fill="none" stroke="#3a1224" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="18.5" cy="32" rx="3.4" ry="2" fill="#ff7fb8" opacity=".8"/><ellipse cx="45.5" cy="32" rx="3.4" ry="2" fill="#ff7fb8" opacity=".8"/>
+      <path d="M20 46c3 2 6-1 9 1s6-2 9 0 5 0 6-2" fill="none" stroke="#ff7fb8" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    <h2><span class="estrela" aria-hidden="true">✻</span> Bem-vindo ao Kaname Code</h2>
+    <dl class="bv-linhas">
+      <div><dt>modelo</dt><dd id="bvModelo">—</dd></div>
+      <div><dt>modo</dt><dd id="bvModo">padrão</dd></div>
+      <div><dt>repo</dt><dd id="bvRepo">sem repo</dd></div>
+    </dl>
+    <p class="bv-dicas">
+      Comandos: <code>/modelos</code> <code>/arquivos</code> <code>/branches</code> <code>/commits</code> <code>/contexto</code> <code>/ajuda</code><br>
+      Menções: <code>@plugin</code> <code>&amp;skill</code> <code>#connector</code> — digite e escolha na lista.
+    </p>
+    <div class="bv-sugestoes">
+      <button class="sugestao-inicial" type="button" data-texto="Explique este código pra mim, passo a passo:">Explicar um código</button>
+      <button class="sugestao-inicial" type="button" data-texto="Crie um script em Luau para Roblox que ">Script Luau p/ Roblox</button>
+      <button class="sugestao-inicial" type="button" data-texto="Revise meu código e aponte bugs e melhorias:">Revisar meu código</button>
+      <button class="sugestao-inicial" type="button" data-texto="/ajuda">Ver comandos</button>
+    </div>
+  </section>
+</main>
+
+<div id="chipsAtivos" class="chips-ativos" aria-label="Extensões e repo ativos"></div>
 <div id="anexos" class="anexos" aria-label="Anexos pendentes"></div>
 <div id="sugestoes" class="sugestoes" role="listbox" aria-label="Sugestões" hidden></div>
 
-<form id="compositor" class="compositor">
-  <label class="sr-only" for="entrada">Mensagem para a Kaname Code</label>
-  <textarea id="entrada" rows="1" placeholder="Peça código, cole um erro, ou digite /ajuda…" autocomplete="off"></textarea>
-  <div class="compositor-barra">
-    <button id="btnAnexar" class="btn-icone" type="button" aria-label="Anexar imagem ou arquivo">+</button>
-    <input id="arquivo" type="file" multiple accept="image/*,.txt,.md,.json,.js,.ts,.tsx,.jsx,.py,.lua,.luau,.html,.css,.java,.kt,.xml,.yml,.yaml,.toml,.sh" hidden>
-    <button id="pilulaModelo" class="pilula" type="button" aria-haspopup="dialog" title="Escolher modelo">sem modelo</button>
-    <button id="pilulaModo" class="pilula pilula-modo" type="button" title="Trocar modo">padrão</button>
-    <span class="espaco"></span>
-    <button id="btnEnviar" class="btn-enviar" type="submit" aria-label="Enviar mensagem">↑</button>
+<form id="compositor" autocomplete="off">
+  <div class="compositor-caixa">
+    <div class="compositor-linha">
+      <span class="prompt-simbolo" aria-hidden="true">&gt;</span>
+      <label class="oculto" for="entrada">Mensagem para a Kaname</label>
+      <textarea id="entrada" rows="1" placeholder="Peça código, cole um erro, mencione @plugin &amp;skill #connector…" aria-label="Mensagem para a Kaname"></textarea>
+    </div>
+    <div class="compositor-barra">
+      <button id="btnMais" class="btn-icone" type="button" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false">＋</button>
+      <button id="pilulaModelo" class="pilula pilula-modelo" type="button" aria-label="Escolher modelo">modelo</button>
+      <button id="pilulaRepo" class="pilula pilula-repo" type="button" aria-label="Escolher repositório do chat">sem repo</button>
+      <span class="barra-espaco"></span>
+      <button id="btnParar" class="btn-parar" type="button" aria-label="Parar geração" title="Parar" hidden>■</button>
+      <button id="btnEnviar" class="btn-enviar" type="submit" aria-label="Enviar mensagem" title="Enviar">↑</button>
+    </div>
   </div>
+  <div id="menuMais" class="menu-mais" role="menu" aria-label="Mais opções" hidden>
+    <button id="menuAnexar" type="button" role="menuitem">📎 Anexar arquivo, imagem ou vídeo</button>
+    <button id="menuRepo" type="button" role="menuitem">🐙 Escolher repo</button>
+    <button id="menuContexto" type="button" role="menuitem">📄 context.md</button>
+    <button id="menuExtensoes" type="button" role="menuitem">🧩 Extensões</button>
+  </div>
+  <input id="arquivo" type="file" multiple hidden accept="image/*,video/*,text/*,.md,.txt,.json,.js,.mjs,.ts,.tsx,.jsx,.html,.css,.py,.lua,.luau,.rb,.go,.rs,.java,.c,.cpp,.h,.cs,.php,.sh,.yml,.yaml,.toml,.xml,.csv,.sql">
 </form>
 
-<footer id="status" class="status" role="status">pronto · token e modelo ficam só neste aparelho</footer>
+<footer id="status" aria-label="Status">Kaname Code</footer>
 
-<dialog id="painel" class="painel" aria-labelledby="painelTitulo">
-  <div class="painel-topo">
-    <h2 id="painelTitulo">Configurações</h2>
-    <button id="btnFecharPainel" class="btn-icone" type="button" aria-label="Fechar configurações">✕</button>
-  </div>
-  <nav class="abas" aria-label="Seções das configurações">
-    <button type="button" data-aba="modelo" class="aba ativa">Modelo</button>
-    <button type="button" data-aba="token" class="aba">Token</button>
-    <button type="button" data-aba="extensoes" class="aba">Extensões</button>
-    <button type="button" data-aba="contexto" class="aba">Contexto</button>
-  </nav>
-
-  <section data-secao="modelo" class="secao ativa">
-    <label for="buscaModelo">Buscar modelo no catálogo do OpenRouter</label>
-    <div class="linha">
-      <input id="buscaModelo" type="search" placeholder="ex.: llama, qwen, gpt, gemini…">
-      <button id="btnCatalogo" type="button" class="btn">Atualizar</button>
+<dialog id="painelModelos" class="folha" aria-labelledby="tituloModelos">
+  <div class="folha-topo"><h2 id="tituloModelos">Modelos</h2><button class="btn-fechar" type="button" aria-label="Fechar modelos">✕</button></div>
+  <div class="folha-corpo">
+    <label class="campo"><span>Buscar modelo</span><input id="buscaModelo" type="search" placeholder="nome, provedor, id…" autocomplete="off"></label>
+    <div class="filtros" role="group" aria-label="Filtrar modelos">
+      <button class="filtro-modelo ativo" type="button" data-filtro="todos">todos</button>
+      <button class="filtro-modelo" type="button" data-filtro="gratis">grátis</button>
+      <button class="filtro-modelo" type="button" data-filtro="codigo">código</button>
+      <button class="filtro-modelo" type="button" data-filtro="baratos">baratos</button>
+      <button class="filtro-modelo" type="button" data-filtro="visao">visão</button>
     </div>
-    <p class="nota">A cadeia de fallback usa <strong>somente</strong> modelos que você escolher aqui. Nenhum modelo entra sozinho. A troca só acontece quando o atual esgota (429, 402, contexto, 404 ou 503) e a conversa continua de onde parou.</p>
-    <div id="listaModelos" class="lista-modelos" aria-label="Modelos disponíveis"></div>
-    <h3>Fallback escolhido por você</h3>
+    <div class="linha-flex">
+      <label class="campo campo-cresce"><span>Provedor</span><select id="filtroProvedor"><option value="">todos os provedores</option></select></label>
+      <button id="btnAtualizarModelos" class="btn" type="button">↻ Atualizar</button>
+    </div>
+    <div id="gradeModelos" class="grade-modelos" aria-label="Grade de modelos OpenRouter"></div>
+    <h3 class="secao-titulo">Fallback (reserva)</h3>
+    <p class="nota">Se o modelo principal esgotar ou falhar, a Kaname tenta os reservas <strong>nesta ordem</strong> — só entre modelos OpenRouter da sua lista. Nada entra na fila sozinho.</p>
     <ol id="listaFallback" class="lista-fallback"></ol>
-  </section>
-
-  <section data-secao="token" class="secao">
-    <label for="token">Token do OpenRouter</label>
-    <input id="token" type="password" autocomplete="off" placeholder="sk-or-v1-…">
-    <div class="linha">
-      <button id="btnSalvarToken" type="button" class="btn btn-rosa">Salvar neste aparelho</button>
-      <button id="btnApagarToken" type="button" class="btn">Apagar</button>
-    </div>
-    <p class="nota">O token fica no armazenamento local deste aparelho/navegador e só é enviado para <code>openrouter.ai</code>, nas chamadas de chat e de catálogo. Nunca cole seu token em mensagens, plugins ou skills.</p>
-    <label for="modo">Modo de trabalho</label>
-    <select id="modo">
-      <option value="padrao">Padrão</option>
-      <option value="roblox">Roblox / Luau</option>
-      <option value="web">Web Fullstack</option>
-      <option value="revisor">Revisor</option>
-      <option value="professor">Professor</option>
-    </select>
-  </section>
-
-  <section data-secao="extensoes" class="secao">
-    <p class="nota">Use <code>@nome</code> para plugin, <code>&amp;nome</code> para skill e <code>#nome</code> para connector MCP na mensagem. Extensões ficam salvas neste aparelho. Baixar de URL depende do servidor permitir acesso do navegador (CORS); se bloquear, cole o texto manualmente.</p>
-    <label for="extTipo">Tipo</label>
-    <select id="extTipo">
-      <option value="plugin">Plugin (@)</option>
-      <option value="skill">Skill (&amp;)</option>
-      <option value="connector">Connector MCP HTTP (#)</option>
-    </select>
-    <label for="extNome">Nome (sem espaços)</label>
-    <input id="extNome" type="text" placeholder="ex.: testes">
-    <label for="extUrl">URL (repo do GitHub, README/SKILL.md bruto, ou endpoint MCP)</label>
-    <input id="extUrl" type="url" placeholder="https://github.com/usuario/repo">
-    <label for="extToken">Token do connector MCP (opcional, só para MCP)</label>
-    <input id="extToken" type="password" autocomplete="off" placeholder="token do servidor MCP">
-    <label for="extTexto">Texto do plugin/skill (cole aqui, ou deixe vazio para baixar da URL)</label>
-    <textarea id="extTexto" rows="6" placeholder="Instruções, regras, exemplos…"></textarea>
-    <div class="linha">
-      <button id="btnSalvarExt" type="button" class="btn btn-rosa">Adicionar extensão</button>
-    </div>
-    <p id="extStatus" class="nota" role="status"></p>
-    <ul id="listaExtensoes" class="lista-extensoes"></ul>
-  </section>
-
-  <section data-secao="contexto" class="secao">
-    <p class="nota">O <code>context.md</code> da sessão é atualizado a cada troca e guardado neste aparelho, para o próximo modelo continuar de onde o anterior parou.</p>
-    <div class="linha">
-      <button id="btnBaixarContexto" type="button" class="btn btn-rosa">Baixar context.md</button>
-      <button id="btnLimpar" type="button" class="btn">Limpar conversa</button>
-    </div>
-    <label for="verContexto">context.md atual</label>
-    <textarea id="verContexto" rows="14" readonly></textarea>
-  </section>
+  </div>
 </dialog>
 
-<script src="app.js"></script>
+<dialog id="painelConfig" class="folha" aria-labelledby="tituloConfig">
+  <div class="folha-topo"><h2 id="tituloConfig">Configurações</h2><button class="btn-fechar" type="button" aria-label="Fechar configurações">✕</button></div>
+  <div class="folha-corpo">
+    <h3 class="secao-titulo">Chave OpenRouter</h3>
+    <label class="campo"><span>Chave de API (sk-or-…)</span><input id="token" type="password" placeholder="sk-or-v1-…" autocomplete="off" spellcheck="false"></label>
+    <p id="tokenStatus" class="nota" role="status">Nenhuma chave salva.</p>
+    <div class="linha-flex">
+      <button id="btnSalvarToken" class="btn btn-rosa" type="button">Salvar chave</button>
+      <button id="btnApagarToken" class="btn btn-perigo" type="button">Apagar chave</button>
+    </div>
+    <p class="nota">Pegue sua chave em <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener noreferrer">openrouter.ai/settings/keys</a>.</p>
+    <h3 class="secao-titulo">Modo</h3>
+    <label class="campo"><span>Como a Kaname responde</span>
+      <select id="modo">
+        <option value="padrao">padrão</option><option value="roblox">roblox (Luau)</option>
+        <option value="web">web</option><option value="revisor">revisor de código</option>
+        <option value="professor">professor</option>
+      </select>
+    </label>
+    <h3 class="secao-titulo">Instruções extras (system prompt)</h3>
+    <label class="campo"><span>Texto somado às instruções da Kaname</span>
+      <textarea id="sistemaExtra" rows="4" placeholder="Ex.: responda curto, comente o código em português…"></textarea></label>
+    <button id="btnSalvarSistema" class="btn btn-rosa" type="button">Salvar instruções</button>
+    <h3 class="secao-titulo">Modelo de visão</h3>
+    <label class="campo"><span>Usado para analisar imagens e vídeos anexados</span>
+      <input id="modeloVisao" type="text" placeholder="ex.: google/gemini-2.0-flash-001" autocomplete="off" spellcheck="false"></label>
+    <p class="nota nota-privacidade">🔒 Privacidade: chave, chats e extensões ficam salvos só neste aparelho (armazenamento local do navegador). Suas mensagens vão direto do aparelho para a OpenRouter/GitHub — sem servidor no meio.</p>
+  </div>
+</dialog>
+
+<dialog id="painelGithub" class="folha" aria-labelledby="tituloGithub">
+  <div class="folha-topo"><h2 id="tituloGithub">GitHub</h2><button class="btn-fechar" type="button" aria-label="Fechar GitHub">✕</button></div>
+  <div class="folha-corpo">
+    <p id="githubEstado" class="nota" role="status">Não conectado.</p>
+    <button id="btnLoginGithub" class="btn btn-rosa btn-bloco" type="button">Entrar com GitHub (código)</button>
+    <div id="deviceFlow" class="device-flow" hidden>
+      <p class="nota">Abra o link, cole este código e autorize:</p>
+      <p id="deviceCodigo" class="device-codigo" aria-label="Código de autorização">····-····</p>
+      <p><a id="deviceLink" href="https://github.com/login/device" target="_blank" rel="noopener noreferrer">github.com/login/device</a></p>
+      <p id="deviceStatus" class="nota" role="status">Aguardando autorização…</p>
+      <button id="btnCancelarDevice" class="btn" type="button">Cancelar</button>
+    </div>
+    <h3 class="secao-titulo">Ou use um token pessoal</h3>
+    <label class="campo"><span>Token do GitHub (ghp_… / github_pat_…)</span>
+      <input id="githubToken" type="password" placeholder="cole o token aqui" autocomplete="off" spellcheck="false"></label>
+    <button id="btnSalvarGithubToken" class="btn" type="button">Salvar token</button>
+    <p class="nota">Honesto: o token fica só neste aparelho e é enviado direto à API do GitHub. Se o navegador bloquear por CORS ou o token não tiver permissão de repo, listar/escrever pode falhar — nesse caso prefira o login por código.</p>
+    <button id="btnSairGithub" class="btn btn-perigo" type="button">Sair do GitHub</button>
+    <h3 class="secao-titulo">Repositório deste chat</h3>
+    <p id="repoAtualInfo" class="nota">Nenhum repo escolhido neste chat.</p>
+    <label class="campo"><span>Buscar nos seus repos</span><input id="buscaRepo" type="search" placeholder="nome do repo…" autocomplete="off"></label>
+    <div id="listaRepos" class="lista-repos" aria-label="Seus repositórios"></div>
+    <div class="linha-flex">
+      <label class="campo campo-cresce"><span>Manual (dono/repo)</span><input id="repoManual" type="text" placeholder="dono/repo" autocomplete="off" spellcheck="false"></label>
+      <button id="btnRepoManual" class="btn" type="button">Usar</button>
+    </div>
+    <button id="btnSemRepo" class="btn" type="button">Sem repo neste chat</button>
+    <h3 class="secao-titulo">Branches</h3>
+    <div id="listaBranches" class="lista-branches" aria-label="Branches do repo"></div>
+    <div class="linha-flex">
+      <label class="campo campo-cresce"><span>Nova branch</span><input id="novaBranch" type="text" placeholder="nome-da-branch" autocomplete="off" spellcheck="false"></label>
+      <button id="btnCriarBranch" class="btn" type="button">Criar</button>
+    </div>
+    <h3 class="secao-titulo">Commits recentes</h3>
+    <ul id="listaCommits" class="lista-commits"></ul>
+    <h3 class="secao-titulo">Perguntar no chat</h3>
+    <div class="linha-flex linha-quebra">
+      <button id="btnVerArquivos" class="btn" type="button">/arquivos</button>
+      <button id="btnVerBranches" class="btn" type="button">/branches</button>
+      <button id="btnVerCommits" class="btn" type="button">/commits</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="painelExtensoes" class="folha" aria-labelledby="tituloExtensoes">
+  <div class="folha-topo"><h2 id="tituloExtensoes">Extensões</h2><button class="btn-fechar" type="button" aria-label="Fechar extensões">✕</button></div>
+  <div class="folha-corpo">
+    <p id="extContadores" class="ext-contadores" role="status">@0 plugins · &amp;0 skills · #0 connectors</p>
+    <h3 class="secao-titulo">Instalar</h3>
+    <label class="campo"><span>Tipo</span>
+      <select id="extTipo">
+        <option value="plugin">plugin (@nome)</option>
+        <option value="skill">skill (&amp;nome)</option>
+        <option value="connector">connector MCP (#nome)</option>
+      </select></label>
+    <label class="campo"><span>Fonte — dono/repo ou URL do GitHub</span>
+      <input id="extFonte" type="text" placeholder="dono/repo" autocomplete="off" spellcheck="false"></label>
+    <label class="campo"><span>Nome (opcional)</span>
+      <input id="extNome" type="text" placeholder="nome-da-extensao" autocomplete="off" spellcheck="false"></label>
+    <label class="campo"><span>URL do servidor MCP (connector)</span>
+      <input id="extUrlMcp" type="url" placeholder="https://…" autocomplete="off" spellcheck="false"></label>
+    <div class="linha-flex">
+      <label class="campo campo-cresce"><span>Transporte MCP</span>
+        <select id="extTransporte"><option value="http">http</option><option value="sse">sse</option></select></label>
+      <label class="campo campo-cresce"><span>Token MCP (opcional)</span>
+        <input id="extTokenMcp" type="password" placeholder="token" autocomplete="off" spellcheck="false"></label>
+    </div>
+    <label class="campo"><span>Ou cole o texto (SKILL.md / instruções)</span>
+      <textarea id="extTexto" rows="4" placeholder="Cole aqui o conteúdo da skill ou do plugin…"></textarea></label>
+    <button id="btnInstalarExt" class="btn btn-rosa btn-bloco" type="button">Instalar extensão</button>
+    <div id="extProgresso" class="ext-progresso" hidden aria-hidden="true"><div class="barra"><span></span></div></div>
+    <p id="extStatus" class="nota" role="status"></p>
+    <h3 class="secao-titulo">Sugestões prontas</h3>
+    <div id="extSugestoes" class="ext-sugestoes" aria-label="Sugestões de extensões"></div>
+    <h3 class="secao-titulo">Instaladas</h3>
+    <ul id="listaExtensoes" class="lista-extensoes"></ul>
+    <p class="nota">Use no chat com <code>@plugin</code>, <code>&amp;skill</code> e <code>#connector</code>. Fixadas ficam ativas em toda mensagem deste chat.</p>
+  </div>
+</dialog>
+
+<dialog id="painelContexto" class="folha" aria-labelledby="tituloContexto">
+  <div class="folha-topo"><h2 id="tituloContexto">context.md</h2><button class="btn-fechar" type="button" aria-label="Fechar context.md">✕</button></div>
+  <div class="folha-corpo">
+    <p class="nota">Resumo deste chat para o próximo modelo continuar de onde o anterior parou. Você pode editar à mão.</p>
+    <label class="campo"><span>Conteúdo do context.md</span>
+      <textarea id="verContexto" rows="12" placeholder="# Contexto&#10;&#10;(ainda vazio — converse um pouco ou escreva aqui)"></textarea></label>
+    <div class="linha-flex linha-quebra">
+      <button id="btnSalvarContexto" class="btn btn-rosa" type="button">Salvar</button>
+      <button id="btnBaixarContexto" class="btn" type="button">⬇ Baixar .md</button>
+      <button id="btnAtualizarContexto" class="btn" type="button">↻ Atualizar</button>
+      <button id="btnLimparChat" class="btn btn-perigo" type="button">Limpar chat</button>
+    </div>
+    <p class="nota">Limpar apaga as mensagens deste chat neste aparelho (o context.md é mantido, salvo se você apagar o texto e salvar).</p>
+  </div>
+</dialog>
+
+<script src="js/core.js"></script>
+<script src="js/github.js"></script>
+<script src="js/extensions.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
