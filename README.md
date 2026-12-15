@@ -52,6 +52,8 @@ kaname token set <chave>  # direto, sem perguntar
 kaname token show         # mostra mascarado (sk-or-...1234)
 kaname token remove       # apaga a chave salva
 kaname config             # mostra a configuração (sem vazar segredo)
+kaname doctor             # testa se a chave funciona no OpenRouter
+kaname update             # baixa a versão mais nova do GitHub e reinstala
 ```
 
 A chave fica em `~/.config/kaname-code/config.json` com permissão `600`
