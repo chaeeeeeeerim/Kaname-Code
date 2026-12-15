@@ -15,6 +15,8 @@ Uso:
   kaname token set <chave>    salvar chave
   kaname token show           mostrar chave mascarada
   kaname token remove         remover chave salva
+  kaname doctor               testar chave, modelo e conexão (sem mostrar segredos)
+  kaname update               baixar a versão mais nova do GitHub e reinstalar
   kaname config               mostrar configuração (sem segredos)
   kaname config set modelo <id>
   kaname config set fallback <id1,id2,...>   (vazio limpa)
@@ -107,6 +109,107 @@ function configCommand(cfg, args) {
   process.exitCode = 1;
 }
 
+async function doctorCommand(cfg) {
+  console.log('🩷 Kaname Code — diagnóstico');
+  console.log('Node: ' + process.version + (parseInt(process.versions.node, 10) >= 18 ? ' ✅' : ' ⚠ precisa ser >= 18'));
+  console.log('Modelo: ' + cfg.model);
+  console.log('Fallback: ' + (cfg.fallback.length ? cfg.fallback.join(', ') : '(nenhum — só troca se você adicionar)'));
+  const key = getApiKey(cfg);
+  if (!key) {
+    console.log('Chave OpenRouter: ❌ não configurada. Rode `kaname token` e cole a chave de https://openrouter.ai/settings/keys');
+    process.exitCode = 1;
+    return;
+  }
+  console.log('Chave OpenRouter: ' + maskSecret(key) + ' (' + cfgMod.apiKeySource(cfg) + ')');
+  if (!key.startsWith('sk-or-')) {
+    console.log('❌ Essa chave não começa com sk-or-, então não é uma chave do OpenRouter. Rode `kaname token` e cole a certa.');
+    process.exitCode = 1;
+    return;
+  }
+  try {
+    const res = await fetch('https://openrouter.ai/api/v1/auth/key', {
+      headers: { Authorization: 'Bearer ' + key },
+    });
+    if (res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const info = (data && data.data) || {};
+      console.log('Conexão com o OpenRouter: ✅ chave aceita' + (info.label ? ' (' + info.label + ')' : ''));
+      if (typeof info.usage === 'number') console.log('Uso até agora: US$ ' + info.usage.toFixed(4));
+      if (typeof info.limit === 'number') console.log('Limite da chave: US$ ' + info.limit.toFixed(2));
+      console.log('Tudo certo — é só rodar `kaname` e conversar 🩷');
+      return;
+    }
+    console.log('Conexão com o OpenRouter: ❌ respondeu ' + res.status + (res.status === 401
+      ? ' — chave recusada. Pegue uma nova em https://openrouter.ai/settings/keys e rode `kaname token` de novo.'
+      : ' — tenta de novo daqui a pouco.'));
+    process.exitCode = 1;
+  } catch (e) {
+    console.log('Conexão com o OpenRouter: ❌ sem internet ou site inacessível (' + e.message + ')');
+    process.exitCode = 1;
+  }
+}
+
+// Extrai um .zip (métodos store/deflate) sem dependências externas.
+function extractZip(buffer, destDir) {
+  const fs = require('fs');
+  const path = require('path');
+  const zlib = require('zlib');
+  let eocd = -1;
+  for (let i = buffer.length - 22; i >= 0 && i >= buffer.length - 22 - 65536; i--) {
+    if (buffer.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('arquivo baixado não é um zip válido');
+  const count = buffer.readUInt16LE(eocd + 10);
+  let off = buffer.readUInt32LE(eocd + 16);
+  let written = 0;
+  for (let n = 0; n < count; n++) {
+    if (buffer.readUInt32LE(off) !== 0x02014b50) throw new Error('zip corrompido');
+    const method = buffer.readUInt16LE(off + 10);
+    const compSize = buffer.readUInt32LE(off + 20);
+    const nameLen = buffer.readUInt16LE(off + 28);
+    const extraLen = buffer.readUInt16LE(off + 30);
+    const commentLen = buffer.readUInt16LE(off + 32);
+    const localOff = buffer.readUInt32LE(off + 42);
+    const name = buffer.toString('utf8', off + 46, off + 46 + nameLen);
+    off += 46 + nameLen + extraLen + commentLen;
+    // Remove a pasta de topo do zip do GitHub (Kaname-Code-main/).
+    const rel = name.replace(/^[^/]+\//, '');
+    if (!rel || rel.endsWith('/')) continue;
+    const target = path.resolve(destDir, rel);
+    if (!target.startsWith(path.resolve(destDir) + path.sep)) continue; // nunca sair da pasta
+    const lNameLen = buffer.readUInt16LE(localOff + 26);
+    const lExtraLen = buffer.readUInt16LE(localOff + 28);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    const comp = buffer.subarray(dataStart, dataStart + compSize);
+    const data = method === 0 ? comp : zlib.inflateRawSync(comp);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    fs.writeFileSync(target, data);
+    written++;
+  }
+  return written;
+}
+
+async function updateCommand(args) {
+  const fs = require('fs');
+  const os = require('os');
+  const path = require('path');
+  const url = process.env.KANAME_UPDATE_URL
+    || 'https://github.com/chaeeeeeeerim/Kaname-Code/archive/refs/heads/main.zip';
+  const destDir = process.env.KANAME_UPDATE_DIR || path.join(os.homedir(), 'Kaname-Code-main');
+  console.log('🩷 Baixando a versão mais nova do Kaname Code...');
+  const res = await fetch(url, { headers: { 'User-Agent': 'kaname-code' } });
+  if (!res.ok) throw new Error('download falhou (HTTP ' + res.status + ')');
+  const buffer = Buffer.from(await res.arrayBuffer());
+  fs.mkdirSync(destDir, { recursive: true });
+  const written = extractZip(buffer, destDir);
+  console.log('✅ ' + written + ' arquivos atualizados em ' + destDir + ' (sua chave e config ficam intactas)');
+  if (args.includes('--sem-instalar')) return;
+  const { spawnSync } = require('child_process');
+  const run = spawnSync('bash', ['install.sh'], { cwd: destDir, stdio: 'inherit' });
+  if (run.status !== 0) throw new Error('o instalador falhou; rode `bash install.sh` dentro de ' + destDir);
+  console.log('Pronto! Rode `kaname doctor` para conferir e `kaname` para abrir 🩷');
+}
+
 async function main(argv) {
   const args = argv.slice(2);
   const cfg = loadConfig();
@@ -115,6 +218,8 @@ async function main(argv) {
   if (first === '--help' || first === '-h' || first === 'help') { console.log(HELP); return; }
   if (first === '--version' || first === '-v' || first === 'version') { console.log('kaname-code ' + VERSION); return; }
   if (first === 'token') return tokenCommand(cfg, args.slice(1));
+  if (first === 'doctor' || first === 'testar' || first === 'diagnostico') return doctorCommand(cfg);
+  if (first === 'update' || first === 'atualizar') return updateCommand(args.slice(1));
   if (first === 'config') return configCommand(cfg, args.slice(1));
   const { startRepl } = require('./repl');
   if (args.length) return startRepl(cfg, args.join(' '));
