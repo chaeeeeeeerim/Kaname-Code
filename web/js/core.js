@@ -660,7 +660,7 @@
     var blocos = [];
     var fonte = texto(textoMd).replace(/\r\n?/g, '\n');
     // Blocos de código saem primeiro (``` ou ~~~), inclusive sem fechamento.
-    fonte = fonte.replace(/^(```|~~~)([^\n`]*)\n([\s\S]*?)(?:^\1[ \t]*$|$)/gm,
+    fonte = fonte.replace(/^(```|~~~)([^\n`]*)\n([\s\S]*?)(?:^\1[ \t]*$|(?![\s\S]))/gm,
       function (m, cerca, lang, codigo) {
         blocos.push({ lang: texto(lang).trim().split(/\s+/)[0], codigo: codigo.replace(/\n$/, '') });
         return '\u0001' + (blocos.length - 1) + '\u0001';
