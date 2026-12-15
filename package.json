@@ -1,1 +1,24 @@
-{"bin":{"kaname":"src/cli.js"},"description":"Assistente de programação estilo terminal, em português, usando OpenRouter.","engines":{"node":">=18"},"keywords":["cli","openrouter","assistente","programacao"],"license":"MIT","main":"src/cli.js","name":"kaname-code","scripts":{"start":"node src/cli.js","test":"node --check src/cli.js && node src/cli.js --help"},"type":"commonjs","version":"1.0.0"}
+{
+  "bin": {
+    "kaname": "src/cli.js"
+  },
+  "description": "Assistente de programação estilo terminal, em português, usando OpenRouter.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cli",
+    "openrouter",
+    "assistente",
+    "programacao"
+  ],
+  "license": "MIT",
+  "main": "src/cli.js",
+  "name": "kaname-code",
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --check src/cli.js && node --test"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
+}
