@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Marshmallow rosa minimalista com rostinho derretido -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFB7D5"
+        android:pathData="M30,40 C30,28 41,21 54,21 C67,21 78,28 78,40 C78,46 81,49 81,55 C81,62 77,64 77,70 C77,77 72,81 65,81 C60,81 58,77 54,77 C50,77 48,81 43,81 C36,81 31,77 31,70 C31,64 27,62 27,55 C27,49 30,46 30,40 Z" />
+    <path
+        android:fillColor="#FFD6E8"
+        android:pathData="M30,43 C38,48 46,41 54,44 C62,47 70,48 78,43 C77,51 71,53 66,51 C60,50 58,46 54,46 C50,46 48,50 42,51 C37,53 31,51 30,43 Z" />
+    <path
+        android:fillColor="#3A1225"
+        android:pathData="M42,57 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0" />
+    <path
+        android:fillColor="#3A1225"
+        android:pathData="M66,57 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#3A1225"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M48,66 C51,69 57,69 60,66" />
+    <path
+        android:fillColor="#FF8FC0"
+        android:pathData="M35,65 m-4.5,0 a4.5,2.6 0 1,0 9,0 a4.5,2.6 0 1,0 -9,0" />
+    <path
+        android:fillColor="#FF8FC0"
+        android:pathData="M73,65 m-4.5,0 a4.5,2.6 0 1,0 9,0 a4.5,2.6 0 1,0 -9,0" />
+</vector>
