@@ -1,0 +1,18 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // DOM + jsx + rootDir na raiz: o sourceCode.ts importa os arquivos
+    // do cliente como texto (exportação open source em .zip), e o
+    // TypeScript segue esses imports ao checar o servidor.
+    "lib": ["ES2022", "DOM"],
+    "jsx": "react-jsx",
+    "types": ["bun-types", "react", "react-dom"],
+    "outDir": "./dist",
+    "rootDir": "..",
+    "tsBuildInfoFile": "./.tsbuildinfo.server",
+    "paths": {
+      "@space/privileged": ["./.generated/privileged.contract"]
+    }
+  },
+  "include": ["src/**/*", ".generated/**/*"]
+}

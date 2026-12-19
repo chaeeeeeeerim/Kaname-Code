@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const os = require('os');
 
-const VERSION = '1.0.0';
+const VERSION = '1.2.2';
 const DEFAULT_MODEL = 'anthropic/claude-sonnet-4.5';
 const DEFAULT_VISION_MODEL = 'google/gemini-2.5-flash';
 const DEFAULT_IMAGE_MODEL = 'google/gemini-2.5-flash-image';

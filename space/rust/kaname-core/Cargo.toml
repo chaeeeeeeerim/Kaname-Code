@@ -1,0 +1,18 @@
+[package]
+name = "kaname-core"
+version = "1.0.0"
+edition = "2021"
+description = "Núcleo pesado do Kaname Code em Rust, compilado para WebAssembly: busca em pacotes de extensões, relevância de arquivos, CRC32 do ZIP, base64 do GitHub e busca fuzzy."
+license = "MIT"
+
+[lib]
+# cdylib para o .wasm que o app carrega no navegador; rlib para os
+# testes nativos (`cargo test`) rodarem a mesma lógica.
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,8 @@
+{
+  "description": "Um assistente de programação em estilo terminal que usa a API do OpenRouter com vários modelos e fallback, com projetos, arquivos de código e conexão opcional com o GitHub.",
+  "entry": "client/dist/index.html",
+  "name": "Kaname Code",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "kaname-code"
+}

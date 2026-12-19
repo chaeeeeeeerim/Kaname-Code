@@ -2,25 +2,139 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/ic_launcher_foreground"
-        android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_launcher_foreground"
+        android:icon="@mipmap/ic_launcher_rosa"
+        android:label="Kaname Code"
+        android:roundIcon="@mipmap/ic_launcher_rosa"
         android:supportsRtl="true"
         android:theme="@style/Theme.KanameCode"
         android:usesCleartextTraffic="false">
 
+        <!-- A activity de verdade não é o ícone: quem aparece na tela
+             inicial é UM dos activity-alias abaixo, um por cor pronta
+             do App Preferences (mesmo símbolo do Claude na cor).
+             Trocar a cor no app ativa o alias da cor e desativa os
+             outros (PackageManager + DONT_KILL_APP), então o ícone lá
+             fora muda junto sem fechar o app. -->
         <activity
             android:name=".MainActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity-alias
+            android:name=".MainActivityRosa"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_rosa"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_rosa"
+            android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".MainActivityVioleta"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_violeta"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_violeta"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".MainActivityAzul"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_azul"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_azul"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".MainActivityCiano"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_ciano"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_ciano"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".MainActivityVerde"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_verde"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_verde"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".MainActivityAmarelo"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_amarelo"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_amarelo"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".MainActivityLaranja"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_laranja"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_laranja"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".MainActivityVermelho"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_vermelho"
+            android:label="Kaname Code"
+            android:roundIcon="@mipmap/ic_launcher_vermelho"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
     </application>
 </manifest>

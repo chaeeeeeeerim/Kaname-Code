@@ -1,185 +1,162 @@
-# Kaname Code 🩷
+# Kaname Code
 
-Assistente de programação em estilo terminal, em português: fundo preto estilo
-Claude Code, detalhes rosa e um marshmallow rosa 2D minimalista de mascote.
-Usa os modelos do [OpenRouter](https://openrouter.ai) que **você** escolher —
-nenhum modelo entra sozinho, e o fallback só troca quando um modelo esgota
-(limite de tokens/rate limit, sem créditos, contexto esgotado, modelo
-removido ou provedor sem capacidade), continuando de onde parou com o
-`context.md` da sessão.
+Assistente de programação em estilo terminal, em português: visual estilo
+Claude Code, acento rosa por padrão (personalizável), Liquid Glass,
+modelos de vários provedores com fallback na ordem que **você** escolher —
+nenhum modelo entra na cadeia sozinho.
 
-O Kaname Code existe em três formas, todas neste repositório:
+**Versão atual: 1.2.2** — source completo e atualizado, com APK Android e
+EXE Windows na [release v1.2.2](https://github.com/chaeeeeeeerim/Kaname-Code/releases/tag/v1.2.2)
+junto do ZIP do código-fonte. Notas: [`docs/RELEASE-v1.2.2.md`](docs/RELEASE-v1.2.2.md).
+
+## Formas do app
 
 | Forma | Onde | Para quê |
 |---|---|---|
-| **CLI** | `src/` | Usar no terminal ou no **Termux** com o comando `kaname` |
-| **Web** | `web/` | Abrir no navegador, sem instalar nada |
-| **APK Android** | `android/` + workflow | App instalável gerado pelo GitHub Actions |
+| **APK Android** | release + `android/` + `standalone/` | App instalável, ícone que muda com a cor do App Preferences |
+| **EXE Windows** | release + `windows/` + `standalone/` | App de janela única (Edge app mode), ícone rosa |
+| **CLI / Termux** | `src/` + `install.sh` | Comando `kaname` no terminal, `kaname web` abre a interface local |
+| **Source do Space** | `space/` | Cliente, servidor, migrações e núcleo Rust/WASM da versão hospedada |
+| **Web legada** | `web/` | Interface web antiga, mantida como fallback do `kaname web` |
 
-## Instalar no Termux (Android)
+## O que tem na 1.2.2
+
+- **Núcleo Rust compilado para WebAssembly** (`space/rust/`): busca dentro
+  dos pacotes de extensões com índice residente, relevância de arquivos,
+  CRC32 do ZIP, base64 do GitHub e busca fuzzy. A casca visual continua
+  web; se o WASM falhar, um fallback em JS idêntico assume.
+- **App Preferences** (Configurações): tema claro/escuro, Liquid Glass
+  ligável/desligável (desligado remove o desfoque de verdade) e cor de
+  destaque personalizada além do rosa, salvo entre aberturas. No APK, a
+  cor também muda o ícone na tela inicial (8 cores prontas; cor
+  personalizada usa a pronta mais próxima, com aviso no app).
+- **Fallback sem cascata**: pré-voo da cadeia antes de começar (pula
+  modelo fora do catálogo, sem chave, sem ferramentas, batch, roteador
+  free e duplicados, com um resumo único), cooldown de modelo que
+  falhou, orçamento de tentativas/tempo, classificação certa de cada
+  erro, adaptação silenciosa de parâmetros e botão **Continuar a
+  tarefa** quando algo não termina. A cadeia salva nunca é apagada nem
+  reordenada sem você confirmar.
+- **Símbolo da Kaname desenhado** (SVG, na cor do App Preferences) como
+  marcador do agente nas linhas de ferramenta/skill/artefato, no perfil
+  das respostas e durante o streaming — inclusive nas mensagens antigas.
+- Duas abas (Kaname limitada e Kaname Code completa), biblioteca de
+  provedores (OpenRouter, Groq, Hugging Face, OpenAI, Anthropic, Google
+  AI Studio e provedor personalizado, cada um com sua chave), plugins
+  `@`, skills `&` e connectors MCP `#` com ferramentas reais chamáveis,
+  GitHub com ferramentas `github_*`, ambiente interno por conversa,
+  artefatos dentro do app, Kaname Magically Mini 1 (modelo local) e
+  exportação do código-fonte completo em ZIP pelas Configurações.
+
+## Baixar e instalar (release)
+
+- **Android**: baixe `kaname-code-space-debug.apk` da release e instale
+  (pode precisar permitir fontes desconhecidas). Ele instala por cima
+  das versões anteriores da mesma linha, sem desinstalar.
+- **Windows**: baixe `kaname-code-windows.exe` e abra. Ele não tem
+  assinatura digital, então o SmartScreen pode alertar na primeira vez
+  ("Mais informações" → "Executar assim mesmo").
+- **Source**: `kaname-code-source-v1.2.2.zip` é exatamente esta árvore,
+  com `MANIFEST.sha256` para conferir arquivo por arquivo.
+
+Os dois executáveis começam vazios: nenhuma chave, conversa ou dado vai
+dentro deles. Suas chaves ficam só no aparelho.
+
+## CLI no Termux / Linux / macOS
 
 ```bash
-pkg update && pkg install -y git nodejs
 git clone https://github.com/chaeeeeeeerim/Kaname-Code.git
 cd Kaname-Code
-./install.sh
-kaname token
-kaname
+bash install.sh
+kaname token     # cola a chave do OpenRouter (oculta)
+kaname doctor    # testa se a chave funciona, sem mostrar a chave
+kaname           # abre o chat no terminal
+kaname web       # interface web local em http://127.0.0.1:8765
+kaname update    # baixa a versão mais nova da main e reinstala
 ```
 
-O `install.sh` detecta o Termux, instala o Node se faltar e coloca o comando
-`kaname` no seu PATH. Sem dependências externas: só Node.js 18 ou mais novo.
+Sem git, baixe o ZIP do repositório (ou o ZIP da release), extraia e rode
+`bash install.sh` dentro da pasta — usar `bash` explicitamente porque a
+extração do ZIP pode perder o bit executável. A CLI não tem dependências
+externas: só Node.js 18+. A chave fica em
+`~/.config/kaname-code/config.json` (permissão `600`) ou na variável
+`OPENROUTER_API_KEY`. **Nunca** commite sua chave.
 
-## Instalar no Linux / macOS
+Comandos dentro do chat: `/ajuda`, `/modelos`, `/modelo <id>`,
+`/fallback`, `/modo`, `/sistema`, `/login`, `/repo`, `/arquivos`,
+`/branches`, `/commits`, `/plugins`, `/skills`, `/connectors`,
+`/anexar <caminho>`, `/contexto`, `/compactar`, `/sair`.
+
+O `kaname web` serve o bundle standalone compilado
+(`standalone/app/dist/`) se ele existir; sem ele, serve a interface
+legada de `web/`. Só escuta em `127.0.0.1`; Ctrl+C para.
+
+## Compilar o APK / EXE a partir do source
+
+Requer bun, Python 3 com Pillow e, para o APK, JDK 17 + Android SDK +
+Gradle 8.7; para o EXE, Go 1.23+.
 
 ```bash
-git clone https://github.com/chaeeeeeeerim/Kaname-Code.git
-cd Kaname-Code
-./install.sh
-kaname token
-kaname
+sh standalone/build-apk.sh   # -> android/app/build/outputs/apk/debug/app-debug.apk
+sh standalone/build-exe.sh   # -> kaname-code-windows.exe
 ```
 
-Se preferir manualmente: `npm install -g .` dentro da pasta do projeto.
+O `standalone/sync-standalone.py` gera o app sem servidor a partir de
+`space/` (storage local IndexedDB no lugar das actions do servidor) e o
+`standalone/make-icons.py` gera os ícones (PNGs legados, ICO) a partir do
+mesmo símbolo que o app usa por dentro — por isso esses binários não são
+commitados. As duas imagens `.webp` do Space viajam como `.b64`
+(`space/icon.webp.b64`, `space/client/src/assets/marshmallow.webp.b64`)
+e o sync decodifica de volta antes de compilar.
 
-## Configurar o token do OpenRouter
-
-Pegue sua chave em <https://openrouter.ai/keys> e configure pelo terminal:
-
-```bash
-kaname token              # interativo, a chave não aparece enquanto digita
-kaname token set <chave>  # direto, sem perguntar
-kaname token show         # mostra mascarado (sk-or-...1234)
-kaname token remove       # apaga a chave salva
-kaname config             # mostra a configuração (sem vazar segredo)
-kaname doctor             # testa se a chave funciona no OpenRouter
-kaname update             # baixa a versão mais nova do GitHub e reinstala
-```
-
-A chave fica em `~/.config/kaname-code/config.json` com permissão `600`
-(só você lê). Também funciona com a variável de ambiente
-`OPENROUTER_API_KEY`, que tem prioridade. **Nunca** commite sua chave.
-
-Na versão web/APK, cole a chave no painel de configurações (⚙ / `/token`);
-ela fica só no armazenamento local do aparelho e só é enviada para
-`openrouter.ai`.
-
-## Usar
-
-```bash
-kaname                    # abre o chat no terminal
-kaname "explica esse erro pra mim"   # pergunta única
-kaname --help
-```
-
-Dentro do chat:
-
-| Comando | O que faz |
-|---|---|
-| `/ajuda` | Lista os comandos |
-| `/modelos` | Catálogo do OpenRouter: buscar e trocar de modelo |
-| `/modelo <id>` | Troca direto para um modelo |
-| `/fallback` | Ver/adicionar/remover a cadeia de reserva (só modelos seus) |
-| `/modo` | padrão · `roblox` (Luau) · `web` · `revisor` · `professor` |
-| `/sistema` | Editar o system prompt |
-| `/login` | Login do GitHub por código (github.com/login/device) |
-| `/repo` | Escolher o repositório da sessão |
-| `/arquivos` `/branches` `/commits` | Ler o repositório direto |
-| `/plugins` `/skills` `/connectors` | Gerenciar extensões |
-| `/anexar <caminho>` | Anexar arquivo, imagem ou vídeo |
-| `/contexto` | Ver o `context.md` da sessão |
-| `/compactar` | Resumir a conversa |
-| `/sair` | Sair |
-
-Com um repositório escolhido, o modelo ganha ferramentas `github_*` de
-verdade: listar/ler/buscar arquivos, ver e criar branches, ver commits e
-diffs, escrever/editar/mover/apagar arquivos commitando, abrir PR e issue.
-Repositório vazio é inicializado pelo primeiro arquivo criado. Ler repo
-público funciona sem login; escrever exige `/login`.
-
-## Plugins `@`, Skills `&`, Connectors `#`
-
-- **Plugin** — instale de um repositório do GitHub e use com `@nome`:
-  ```
-  instala dono/repo como plugin
-  @nome faz um sistema de combate
-  ```
-  Aguenta plugins pesados (até ~7,5 MB / 1000 arquivos) e tem reinstalar
-  preservando ligado/desligado e fixado (`/plugins reinstalar @nome`).
-- **Skill** — formato `SKILL.md`; instalar um repo importa as skills dele.
-  Use com `&nome`. Dá para criar uma local com `/skills criar <nome>`.
-- **Connector** — servidor MCP (HTTP): configure URL e token, teste a
-  conexão e use com `#nome`; o modelo chama as ferramentas do servidor.
-
-Pré-instalados: `@recorta-e-cola`, `@olhos` (visão para modelo sem olhos),
-`@gerar-imagem` e `@codigo-para-midia`. Gerar imagem/áudio consome créditos
-do OpenRouter; os limites de cada um são avisados na hora, sem fingir.
-
-## Gerar o APK pelo GitHub Actions
+**Assinatura do APK**: a release oficial é assinada com a chave debug do
+autor (é o que permite instalar por cima). Um build local usa a chave
+debug da sua máquina e pode exigir desinstalar antes — desinstalar apaga
+os dados locais do app.
 
 O workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml)
-compila um **APK debug instalável** (WebView com a interface de `web/`):
-
-1. Abra a aba **Actions** do repositório.
-2. Escolha **Build APK** → **Run workflow** (ou só faça push na `main`).
-3. Quando terminar, baixe o artifact **`kaname-code-debug-apk`** e instale
-   o `app-debug.apk` no celular (pode ser preciso permitir instalar de
-   fontes desconhecidas).
-
-É APK de debug: ótimo para uso próprio, não é build de loja.
-
-## Versão web
-
-Quem já instalou o comando abre a interface web direto do Termux/terminal:
-
-```bash
-kaname web
-```
-
-Isso serve a pasta `web/` só neste aparelho (`127.0.0.1`) e mostra o
-endereço para abrir no navegador — sem caçar o `index.html` nos arquivos.
-Para parar, aperte Ctrl+C no terminal. Se a porta padrão (8765) estiver
-ocupada, escolha outra: `kaname web 8766`.
-
-Sem o comando instalado, abra `web/index.html` no navegador ou sirva a pasta:
-
-```bash
-npx serve web   # ou qualquer servidor estático
-```
-
-A versão web (a mesma interface que vai dentro do APK) tem paridade com o
-app: terminal preto/rosa com marshmallow 2D, **chats separados** salvos no
-aparelho (cada um com histórico, repo+branch e `context.md` próprios),
-galeria com todos os modelos do OpenRouter e fallback editável, **GitHub**
-(login por código quando o navegador permite, ou token pessoal; escolher
-repo por chat; ferramentas `github_*` para o modelo ler, escrever e
-commitar), plugins `@`, skills `&` e connectors MCP `#` (instalar de
-repositório, reinstalar, fixar, autocomplete), anexos de arquivo/imagem/
-vídeo analisados por modelo de visão e comandos `/ajuda`, `/modelos`,
-`/arquivos`, `/branches`, `/commits`, `/contexto` etc. Chave do OpenRouter
-e token do GitHub ficam só no armazenamento local do aparelho.
+compila o bundle standalone e o APK debug no GitHub Actions (aba Actions
+→ **Build APK** → Run workflow, ou push na `main`) e publica como
+artefato `kaname-code-debug-apk`.
 
 ## Estrutura
 
 ```
-src/        CLI em Node.js (zero dependências)
-web/        interface web (terminal preto/rosa, marshmallow 2D)
-android/    app Android mínimo (WebView) que empacota web/
-.github/    workflow que gera o APK
-install.sh  instalador para Termux, Linux e macOS
-agents.md   instruções do projeto (preservado)
+src/          CLI em Node.js (zero dependências) — Termux/terminal
+web/          interface web legada (fallback do kaname web)
+space/        source completo da versão hospedada (cliente, servidor,
+              migrações drizzle/, núcleo Rust em rust/)
+standalone/   build do app sem servidor (sync, ícones, scripts APK/EXE)
+android/      app Android (WebView + ponte nativa, ícone por cor)
+windows/      app Windows em Go (embute o bundle standalone)
+docs/         notas de release
+agents.md     instruções do projeto (preservado)
+install.sh    instalador para Termux, Linux e macOS
 ```
 
 ## Limites honestos
 
-- Streaming, tool calling, login do GitHub e instalação de plugins dependem
-  da sua chave/login e da rede; sem chave, o app avisa em vez de fingir.
-- Connector MCP: endpoint HTTP funciona; servidor SSE puro não é suportado
-  no CLI (erro claro). Na web, CORS do servidor pode bloquear — cole o
-  texto da extensão manualmente quando isso acontecer.
-- `@recorta-e-cola` recorta texto e PPM sem dependências; PNG/JPEG pede
-  conversão. Vídeo usa ffmpeg se existir para extrair um frame.
-- O APK é debug e a interface web dentro dele guarda o token só no aparelho.
+- **A Kaname como modelo selecionável só existe na versão hospedada**
+  (Space), porque depende do servidor dela. No APK, no EXE, na CLI e
+  neste repo ela aparece marcada como **indisponível** — ninguém se
+  passa por ela e nenhum outro modelo responde no lugar dela em
+  silêncio; se ela estiver na cadeia, o fallback passa para o próximo.
+- O EXE não tem assinatura digital: SmartScreen pode alertar. Uma conta
+  de desenvolvedor da Microsoft Store, sozinha, não assina um `.exe`
+  solto; o caminho sem alerta é pacote MSIX publicado na Store.
+- Não há IPA nesta release: binário iOS instalável exige Mac/Xcode e
+  certificado Apple. O plugin `@xclaude` dentro do app gera o projeto
+  iOS e o workflow de build, sem fingir um IPA pronto.
+- No APK/EXE, leitura web e login do GitHub por código podem esbarrar em
+  CORS dependendo do serviço; token pessoal do GitHub funciona e fica só
+  no aparelho.
+- O Kaname Magically Mini 1 é um modelo local sobre base aberta
+  quantizada (Qwen2.5-Coder-0.5B / SmolLM2-360M na variante Mini), não
+  pesos treinados do zero; exemplos de treino viram memória de exemplos
+  e dataset, e as respostas dele vêm do próprio modelo local.
+- Fora desta publicação, de propósito: chaves/tokens, conversas, banco
+  de dados, notas pessoais de desenvolvimento e metadados de mídia.
+  Nada disso está no repo nem no ZIP da release.
 
 ## Licença
 

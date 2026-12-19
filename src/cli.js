@@ -225,8 +225,12 @@ function webCommand(args) {
     process.exitCode = 1;
     return;
   }
+  // Interface nova (bundle standalone compilado) se existir; senao a
+  // web/ legada que acompanha o repo. `kaname web` continua igual.
   const candidates = [
+    path.join(__dirname, '..', 'standalone', 'app', 'dist'),
     path.join(__dirname, '..', 'web'),
+    path.join(os.homedir(), 'Kaname-Code-main', 'standalone', 'app', 'dist'),
     path.join(os.homedir(), 'Kaname-Code-main', 'web'),
     path.join(os.homedir(), 'Kaname-Code', 'web'),
     path.join(process.cwd(), 'web'),
@@ -245,6 +249,8 @@ function webCommand(args) {
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
     '.ico': 'image/x-icon',
+    '.webp': 'image/webp',
+    '.wasm': 'application/wasm',
   };
   const server = http.createServer((req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -265,6 +271,11 @@ function webCommand(args) {
     res.writeHead(200, {
       'Content-Type': types[path.extname(target).toLowerCase()] || 'application/octet-stream',
       'Cache-Control': 'no-store',
+      // COOP/COEP: o runtime local do Magically (wllama) usa
+      // SharedArrayBuffer quando disponivel; sem isso ele cai para
+      // single-thread sozinho.
+      'Cross-Origin-Opener-Policy': 'same-origin',
+      'Cross-Origin-Embedder-Policy': 'require-corp',
     });
     if (req.method === 'HEAD') { res.end(); return; }
     fs.createReadStream(target).pipe(res);

@@ -8,3 +8,19 @@ config.json
 sessions/
 extensions/
 *.key
+*.keystore
+
+# gerado pelos builds (nao e source)
+standalone/app/dist/
+standalone/app/client/src/lib/embeddedSource.ts
+windows/src/web/
+windows/src/*.syso
+windows/src/icon.ico
+android/app/src/main/assets/
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.exe
+*.zip

@@ -10,14 +10,14 @@ android {
         applicationId "com.kaname.code"
         minSdk 24
         targetSdk 34
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 5
+        versionName "1.2.2"
     }
 
     buildTypes {
         debug {
-            // APK de debug, assinado com a chave de debug padrão.
-            // Sem keystore de release e sem segredos neste repositório.
+            // APK de debug da versão do Space, assinado com a chave de
+            // debug padrão. Sem keystore de release e sem segredos.
         }
         release {
             minifyEnabled false
@@ -30,6 +30,5 @@ android {
     }
 }
 
-// Sem dependências externas: Activity pura + WebView do Android.
 dependencies {
 }

@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797356517096,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797356517096,
+      "tag": "0002_kaname_code_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797357906825,
+      "tag": "0003_extensions_plugins_skills_connectors",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797360038299,
+      "tag": "0004_context_md_por_sessao",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797361559843,
+      "tag": "0005_branch_do_repo_por_sessao",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797438458715,
+      "tag": "0006_abas_artefatos_e_ambiente_interno",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797447377102,
+      "tag": "0007_magically_mini_ambiente_de_treino",
+      "breakpoints": true
+    }
+  ]
+}
