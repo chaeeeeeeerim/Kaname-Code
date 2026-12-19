@@ -114,10 +114,17 @@ autor (é o que permite instalar por cima). Um build local usa a chave
 debug da sua máquina e pode exigir desinstalar antes — desinstalar apaga
 os dados locais do app.
 
-O workflow [`.github/workflows/build-apk.yml`](.github/workflows/build-apk.yml)
-compila o bundle standalone e o APK debug no GitHub Actions (aba Actions
-→ **Build APK** → Run workflow, ou push na `main`) e publica como
-artefato `kaname-code-debug-apk`.
+O workflow `.github/workflows/build-apk.yml` que já estava no repo
+continua gerando um APK debug no GitHub Actions (aba Actions →
+**Build APK** → Run workflow, ou push na `main`), mas ele ainda empacota
+a interface legada de `web/` dentro do app Android novo: a integração
+que publica este repo não tem permissão para alterar arquivos de
+workflow (403), então o workflow atualizado — que compila o bundle
+standalone a partir de `space/` — está em
+[`workflow/build-apk.yml`](workflow/build-apk.yml) para ser movido para
+`.github/workflows/` por quem tiver acesso de escrita a workflows. O
+APK oficial da release é o compilado do bundle atual, não o do workflow
+antigo.
 
 ## Estrutura
 
